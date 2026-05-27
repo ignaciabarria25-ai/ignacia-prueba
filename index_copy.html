@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puzzgo | Puzzle 3D Decorativo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/56961220971?text=Hola,%20quiero%20consultar%20por%20un%20puzzle%203D%20decorativo" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+    <img src="whatsapp-icon.jpeg" alt="WhatsApp" width="48" height="48" />
+  </a>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <video id="hero-video" muted loop playsinline poster="hero-poster.jpg">
+      <source src="0526.mp4" type="video/mp4" />
+      Tu navegador no soporta el video.
+    </video>
+    <button class="video-control" id="play-pause-btn" aria-label="Play/Pause video">▶︎</button>
+    <div class="hero-overlay">
+      <h1>Puzzle 3D decorativo minimalista</h1>
+      <p>Diseños únicos de animales para decorar tu escritorio, living o habitación.</p>
+      <a href="#pedido" class="cta-button">Haz tu pedido</a>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products" id="productos">
+    <h2>Productos destacados</h2>
+    <div class="product-grid">
+      <article class="product-card" data-id="elefante">
+        <img src="elefante.png" alt="Puzzle Elefante" class="product-image" />
+        <h3>Elefante</h3>
+        <ul class="measurements">
+          <li>20 cm altura</li>
+          <li>16 cm entre trompa y cola</li>
+          <li>14 cm ancho</li>
+        </ul>
+        <button class="cta-secondary">Solicitar presupuesto</button>
+      </article>
+      <article class="product-card" data-id="hamster">
+        <img src="hamster.png" alt="Puzzle Hámster" class="product-image" />
+        <h3>Hámster</h3>
+        <ul class="measurements">
+          <li>8 cm largo</li>
+          <li>5 cm altura</li>
+          <li>5 cm ancho</li>
+        </ul>
+        <button class="cta-secondary">Solicitar presupuesto</button>
+      </article>
+      <article class="product-card" data-id="perro-salchicha">
+        <img src="salchicha.png" alt="Puzzle Perro Salchicha" class="product-image" />
+        <h3>Perro Salchicha</h3>
+        <ul class="measurements">
+          <li>16 cm largo</li>
+          <li>8 cm altura</li>
+          <li>6 cm ancho</li>
+        </ul>
+        <button class="cta-secondary">Solicitar presupuesto</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Custom Order Section -->
+  <section class="custom-order" id="pedido">
+    <h2>Pedido personalizado</h2>
+    <form id="order-form" action="https://formspree.io/f/your-form-id" method="POST">
+      <fieldset>
+        <legend>Selecciona un modelo</legend>
+        <select name="model" id="model-select" required>
+          <option value="elefante">Elefante</option>
+          <option value="hamster">Hámster</option>
+          <option value="perro-salchicha">Perro Salchicha</option>
+          <option value="custom">Quiero un diseño personalizado</option>
+        </select>
+      </fieldset>
+
+      <div id="custom-fields" class="hidden">
+        <label>Descripción del objeto<br /><textarea name="description" rows="3"></textarea></label>
+        <label>Altura (cm) <input type="number" name="height" min="1" /></label>
+        <label>Ancho (cm) <input type="number" name="width" min="1" /></label>
+        <label>Largo (cm) <input type="number" name="length" min="1" /></label>
+      </div>
+
+      <fieldset>
+        <legend>Material</legend>
+        <select name="material" id="material-select" required>
+          <option value="mdf">MDF 3 mm</option>
+          <option value="acrilico">Acrílico 3 mm</option>
+        </select>
+      </fieldset>
+
+      <div id="acrylic-colors" class="hidden">
+        <label>Color acrílico<br />
+          <select name="acrylicColor">
+            <option value="blanco">Blanco</option>
+            <option value="naranjo">Naranjo</option>
+            <option value="azul">Azul</option>
+            <option value="rosado">Rosado</option>
+            <option value="rojo">Rojo</option>
+          </select>
+        </label>
+      </div>
+
+      <fieldset>
+        <legend>Datos del cliente</legend>
+        <label>Nombre <input type="text" name="firstName" required /></label>
+        <label>Apellido <input type="text" name="lastName" required /></label>
+        <label>Dirección de entrega <input type="text" name="address" required /></label>
+        <label>Región/Comuna <input type="text" name="region" required /></label>
+        <label>Correo electrónico <input type="email" name="email" required /></label>
+        <label>Número celular <input type="tel" name="phone" required /></label>
+      </fieldset>
+
+      <p class="note">Entrega por pagar.</p>
+
+      <fieldset>
+        <legend>¿Cómo prefieres que te contactemos?</legend>
+        <label><input type="radio" name="contactMethod" value="whatsapp" required /> WhatsApp</label>
+        <label><input type="radio" name="contactMethod" value="email" /> Correo electrónico</label>
+      </fieldset>
+
+      <p class="info">Responderemos tu solicitud y presupuesto entre 24 y 36 horas.</p>
+
+      <button type="submit" class="cta-primary">Enviar pedido</button>
+    </form>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="sobre">
+    <h2>Sobre la marca</h2>
+    <p>En <strong>Puzzgo</strong> diseñamos puzzles 3D decorativos inspirados en la naturaleza. Cada pieza aporta elegancia y serenidad a tu espacio.</p>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq" id="faq">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Cuánto tarda la entrega?</summary><p>Entre 7 y 14 días hábiles.</p></details>
+    <details><summary>¿Se pueden combinar materiales?</summary><p>Actualmente cada pieza se fabrica en un solo material.</p></details>
+    <details><summary>¿Puedo hacer cambios?</summary><p>Sí, antes de confirmar el diseño final.</p></details>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p>© 2026 Puzzgo — Todos los derechos reservados.</p>
+      <div class="social-icons">
+        <a href="#" aria-label="Instagram"><img src="instagram.jpeg" alt="Instagram" width="24" height="24" /></a>
+        <!-- Añadir más iconos si se desea -->
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUZZGO | Puzzles 3D Decorativos Minimalistas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-cream: #FDFBF7;
+            --bg-dark: #1A1A1A;
+            --text-dark: #2C2C2C;
+            --text-light: #F5F5F5;
+            --accent-gold: #D4AF37;
+            --border-color: #E6E1DA;
+            --radius-lg: 16px;
+            --radius-md: 8px;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg-cream); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, .brand-logo { font-family: 'Italiana', serif; font-weight: 400; }
+
+        /* --- NAVBAR --- */
+        nav { position: fixed; top: 0; left: 0; width: 100%; background: rgba(253, 251, 247, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; }
+        .brand-logo { font-size: 2rem; letter-spacing: 3px; font-weight: bold; color: var(--text-dark); text-decoration: none; }
+        .nav-links { display: flex; gap: 40px; align-items: center; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-size: 0.95rem; font-weight: 500; transition: var(--transition); opacity: 0.8; }
+        .nav-links a:hover { opacity: 1; }
+        .btn-nav { background-color: var(--bg-dark); color: var(--text-light) !important; padding: 12px 24px; border-radius: 30px; opacity: 1 !important; }
+        .btn-nav:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+
+        /* --- HERO SECTION --- */
+        .hero { position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--text-light); padding: 0 20px; margin-bottom: 80px; background-color: #000; }
+        .hero-video-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; cursor: pointer; }
+        .hero-video-container::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.45); }
+        .hero-video-container video { width: 100%; height: 100%; object-fit: cover; }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; pointer-events: none; }
+        .hero-content * { pointer-events: auto; }
+        .hero-tagline { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 4px; margin-bottom: 20px; color: var(--accent-gold); }
+        .hero h1 { font-size: 4.5rem; margin-bottom: 25px; letter-spacing: 2px; }
+        .hero p { font-size: 1.2rem; font-weight: 300; margin-bottom: 40px; opacity: 0.9; }
+        .hero-buttons { display: flex; justify-content: center; gap: 20px; }
+        .btn-primary { background-color: var(--bg-cream); color: var(--text-dark); padding: 16px 36px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: var(--transition); border: 1px solid transparent; }
+        .btn-primary:hover { background-color: transparent; color: var(--text-light); border-color: var(--text-light); transform: translateY(-2px); }
+        .btn-secondary { background-color: transparent; color: var(--text-light); padding: 16px 36px; border-radius: 30px; text-decoration: none; font-weight: 500; font-size: 0.95rem; border: 1px solid rgba(255,255,255,0.4); transition: var(--transition); }
+        .btn-secondary:hover { border-color: var(--text-light); background-color: rgba(255,255,255,0.1); }
+        .video-control-btn { position: absolute; bottom: 40px; right: 8%; z-index: 10; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); color: white; padding: 10px 20px; border-radius: 20px; cursor: pointer; backdrop-filter: blur(5px); font-size: 0.85rem; transition: var(--transition); }
+        .video-control-btn:hover { background: rgba(255,255,255,0.4); }
+
+        /* --- SECCIONES GENERALES --- */
+        section { padding: 100px 8%; }
+        .section-tag { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 3px; color: #8A857C; margin-bottom: 15px; display: block; }
+        .section-title { font-size: 3rem; margin-bottom: 60px; color: var(--text-dark); }
+
+        /* --- PRODUCTOS DESTACADOS --- */
+        .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-bottom: 60px; }
+        .product-card { background: white; border-radius: var(--radius-lg); border: 1px solid var(--border-color); padding: 30px; transition: var(--transition); display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.04); }
+        .product-img-wrapper { background-color: #F9F9F9; border-radius: var(--radius-md); padding: 20px; margin-bottom: 25px; display: flex; justify-content: center; align-items: center; height: 250px; }
+        .product-img-wrapper img { max-width: 100%; max-height: 100%; object-fit: contain; transition: var(--transition); }
+        .product-card:hover .product-img-wrapper img { transform: scale(1.03); }
+        .product-card h3 { font-size: 1.8rem; margin-bottom: 20px; }
+        .product-specs { list-style: none; margin-bottom: 30px; flex-grow: 1; }
+        .product-specs li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--border-color); font-size: 0.9rem; color: #666; }
+        .product-specs li span:last-child { font-weight: 600; color: var(--text-dark); }
+        .btn-card { background-color: var(--bg-dark); color: var(--text-light); border: none; padding: 14px; border-radius: var(--radius-md); font-weight: 500; cursor: pointer; transition: var(--transition); width: 100%; text-align: center; }
+        .btn-card:hover { background-color: #333; }
+
+        .inspiration-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 60px; }
+        .gallery-item { border-radius: var(--radius-lg); overflow: hidden; height: 400px; border: 1px solid var(--border-color); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .gallery-item:hover img { transform: scale(1.02); }
+
+        /* --- FORMULARIO DE PEDIDO --- */
+        .order-section { background-color: #F7F5F0; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); }
+        .order-container { max-width: 900px; margin: 0 auto; background: white; padding: 60px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
+        .form-step { margin-bottom: 40px; }
+        .form-step-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .option-selector { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 15px; }
+        .option-card { border: 1px solid var(--border-color); padding: 15px; text-align: center; border-radius: var(--radius-md); cursor: pointer; transition: var(--transition); font-weight: 500; background-color: var(--bg-cream); }
+        .option-card:hover { border-color: var(--text-dark); }
+        .option-card.selected { background-color: var(--bg-dark); color: var(--text-light); border-color: var(--bg-dark); }
+        #custom-fields { background: #FDFBF7; padding: 25px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-top: 20px; display: none; grid-template-columns: 1fr; gap: 20px; }
+        .dimensions-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
+        .color-selector { display: flex; gap: 15px; margin-top: 15px; flex-wrap: wrap; }
+        #acrylic-colors-wrapper { display: none; margin-top: 20px; padding: 15px; background: #FDFBF7; border-radius: var(--radius-md); border: 1px solid var(--border-color); }
+        .color-circle { width: 40px; height: 40px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: var(--transition); }
+        .color-circle:hover { transform: scale(1.1); }
+        .color-circle.selected { border-color: var(--text-dark); transform: scale(1.1); }
+        .inputs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .input-group { display: flex; flex-direction: column; gap: 8px; }
+        .input-group label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; color: #555; }
+        .input-group input, .input-group textarea { padding: 14px; border: 1px solid var(--border-color); background-color: #FDFBF7; border-radius: var(--radius-md); font-family: inherit; font-size: 1rem; transition: var(--transition); }
+        .input-group input:focus, .input-group textarea:focus { outline: none; border-color: var(--text-dark); background-color: white; }
+        .notice-text { font-size: 0.9rem; color: #8A857C; margin-top: 10px; display: flex; align-items: center; gap: 8px; }
+        .btn-submit { background-color: var(--bg-dark); color: var(--text-light); border: none; padding: 18px; border-radius: 30px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: var(--transition); width: 100%; margin-top: 20px; letter-spacing: 1px; }
+        .btn-submit:hover { background-color: #333; transform: translateY(-2px); }
+
+        /* --- ABOUT SECTION --- */
+        .about-section { background-color: var(--bg-dark); color: var(--text-light); display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center; }
+        .about-section .section-title { color: var(--text-light); }
+        .about-text p { font-size: 1.1rem; font-weight: 300; opacity: 0.85; margin-bottom: 25px; }
+        .about-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .about-img-box { border-radius: var(--radius-lg); overflow: hidden; height: 280px; border: 1px solid rgba(255,255,255,0.1); }
+        .about-img-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- PROCESS GRID --- */
+        .process-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 30px; }
+        .process-step { background: white; padding: 40px 30px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); }
+        .step-num { font-family: 'Italiana', serif; font-size: 3.5rem; color: var(--accent-gold); line-height:1; margin-bottom:20px; display:block; }
+        .process-step h3 { font-size:1.2rem; margin-bottom:15px; font-family:'Plus Jakarta Sans', sans-serif; font-weight:600; }
+        .process-step p { font-size:0.95rem; color:#666; }
+
+        /* --- FAQ --- */
+        .faq-container { max-width:800px; margin:0 auto; }
+        .faq-item { border-bottom:1px solid var(--border-color); padding:25px 0; }
+        .faq-trigger { display:flex; justify-content:space-between; align-items:center; width:100%; background:none; border:none; text-align:left; font-size:1.15rem; font-weight:500; color:var(--text-dark); cursor:pointer; font-family:inherit; }
+        .faq-icon { font-size:1.5rem; font-weight:300; transition: var(--transition); }
+        .faq-content { max-height:0; overflow:hidden; transition:max-height 0.3s ease-out; color:#666; font-size:0.95rem; }
+        .faq-content p { padding-top:15px; }
+        .faq-item.active .faq-icon { transform:rotate(45deg); }
+
+        /* --- FOOTER --- */
+        footer { background-color: var(--bg-dark); color: var(--text-light); padding: 80px 8% 40px 8%; border-top:1px solid rgba(255,255,255,0.1); }
+        .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:60px; margin-bottom:60px; }
+        .footer-brand h3 { font-size:2rem; letter-spacing:2px; margin-bottom:15px; }
+        .footer-brand p { font-weight:300; opacity:0.7; font-size:0.95rem; max-width:320px; }
+        .footer-links h4 { font-size:0.9rem; text-transform:uppercase; letter-spacing:2px; margin-bottom:20px; color:var(--accent-gold); }
+        .footer-links ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
+        .footer-links a { color:var(--text-light); text-decoration:none; opacity:0.7; font-size:0.95rem; transition:var(--transition); }
+        .footer-links a:hover { opacity:1; padding-left:5px; }
+        .footer-bottom { border-top:1px solid rgba(255,255,255,0.08); padding-top:30px; display:flex; justify-content:space-between; font-size:0.85rem; opacity:0.6; font-weight:300; }
+
+        /* --- WHATSAPP FLOATING --- */
+        .whatsapp-floating { position:fixed; bottom:30px; right:30px; width:60px; height:60px; background-color:#25D366; border-radius:50%; display:flex; justify-content:center; align-items:center; box-shadow:0 4px 15px rgba(0,0,0,0.15); z-index:999; transition:var(--transition); }
+        .whatsapp-floating:hover { transform:scale(1.1); }
+        .whatsapp-floating img { width:32px; height:32px; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width:1024px) {
+            .products-grid { grid-template-columns: repeat(2,1fr); }
+            .about-section { grid-template-columns:1fr; gap:40px; }
+            .process-grid { grid-template-columns: repeat(2,1fr); }
+        }
+        @media (max-width:768px) {
+            nav { padding:15px 5%; }
+            .nav-links { display:none; }
+            .hero h1 { font-size:2.8rem; }
+            .products-grid { grid-template-columns:1fr; }
+            .inspiration-gallery { grid-template-columns:1fr; }
+            .process-grid { grid-template-columns:1fr; }
+            .footer-grid { grid-template-columns:1fr; gap:40px; }
+            .order-container { padding:30px 20px; }
+            section { padding:60px 5%; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#" class="brand-logo">PUZZGO</a>
+        <ul class="nav-links">
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#pedido">Pedidos</a></li>
+            <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
+            <li><a href="#pedido" class="btn-nav">Haz tu pedido</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-video-container" onclick="toggleHeroVideo()">
+            <video id="heroVideo" autoplay loop muted playsinline>
+                <source src="0526.mp4" type="video/mp4">
+                Tu navegador no soporta videos.
+            </video>
+        </div>
+        <div class="hero-content">
+            <span class="hero-tagline">Puzzle 3D decorativo minimalista</span>
+            <h1>Diseños únicos de animales para decorar tu escritorio, living o habitación.</h1>
+            <div class="hero-buttons">
+                <a href="#pedido" class="btn-primary">Haz tu pedido</a>
+                <a href="#productos" class="btn-secondary">Ver productos</a>
+            </div>
+        </div>
+        <button class="video-control-btn" onclick="toggleHeroVideo(event)" id="videoBtn">Pausar Video</button>
+    </section>
+
+    <section id="productos">
+        <span class="section-tag">Colección</span>
+        <h2 class="section-title">Productos destacados</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="Gemini_Generated_Image_qe1qrmqe1qrmqe1q.png" alt="Puzzle 3D Elefante">
+                </div>
+                <h3>Elefante</h3>
+                <ul class="product-specs">
+                    <li><span>Altura</span> <span>20 cm</span></li>
+                    <li><span>Largo (trompa-cola)</span> <span>16 cm</span></li>
+                    <li><span>Ancho (incl. orejas)</span> <span>14 cm</span></li>
+                </ul>
+                <button class="btn-card" onclick="selectProductToOrder('Elefante')">Solicitar presupuesto</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="elvira%20render%2001.jpg" alt="Puzzle 3D Hámster">
+                </div>
+                <h3>Hámster</h3>
+                <ul class="product-specs">
+                    <li><span>Largo (hocico-cola)</span> <span>8 cm</span></li>
+                    <li><span>Altura</span> <span>5 cm</span></li>
+                    <li><span>Ancho</span> <span>5 cm</span></li>
+                </ul>
+                <button class="btn-card" onclick="selectProductToOrder('Hámster')">Solicitar presupuesto</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="Gemini_Generated_Image_5f6se75f6se75f6s.png" alt="Puzzle 3D Perro Salchicha">
+                </div>
+                <h3>Perro Salchicha</h3>
+                <ul class="product-specs">
+                    <li><span>Largo (cola-hocico)</span> <span>16 cm</span></li>
+                    <li><span>Altura</span> <span>8 cm</span></li>
+                    <li><span>Ancho</span> <span>6 cm</span></li>
+                </ul>
+                <button class="btn-card" onclick="selectProductToOrder('Perro')">Solicitar presupuesto</button>
+            </div>
+        </div>
+        <div class="inspiration-gallery">
+            <div class="gallery-item">
+                <img src="WhatsApp%20Image%202026-05-26%20at%201.06.43%20PM.jpeg" alt="Elefante armado en madera">
+            </div>
+            <div class="gallery-item">
+                <img src="Body.png" alt="Referencia de composición de diseño">
+            </div>
+        </div>
+    </section>
+
+    <section class="order-section" id="pedido">
+        <span class="section-tag">Pedido</span>
+        <h2 class="section-title">Haz tu pedido</h2>
+        <div class="order-container">
+            <form id="puzzgoForm" action="https://formspree.io/f/mnqeogrd" method="POST">
+                <input type="hidden" name="_next" value="https://tu-sitio-web.com/gracias.html">
+                <div class="form-step">
+                    <div class="form-step-title">1. Elige tu modelo</div>
+                    <div class="option-selector">
+                        <div class="option-card" data-value="Elefante" onclick="setRadioValue('model', 'Elefante', this)">Elefante</div>
+                        <div class="option-card" data-value="Hamster" onclick="setRadioValue('model', 'Hamster', this)">Hámster</div>
+                        <div class="option-card" data-value="Perro" onclick="setRadioValue('model', 'Perro', this)">Perro Salchicha</div>
+                        <div class="option-card" data-value="Personalizado" onclick="setRadioValue('model', 'Personalizado', this)">Quiero un diseño personalizado</div>
+                    </div>
+                    <div style="display:none;">
+                        <input type="radio" id="model-Elefante" name="Modelo Elegido" value="Elefante" required>
+                        <input type="radio" id="model-Hamster" name="Modelo Elegido" value="Hámster">
+                        <input type="radio" id="model-Perro" name="Modelo Elegido" value="Perro Salchicha">
+                        <input type="radio" id="model-Personalizado" name="Modelo Elegido" value="Personalizado">
+                    </div>
+                    <div id="custom-fields" class="hidden">
+                        <div class="input-group">
+                            <label for="custom-desc">Descripción del objeto o idea</label>
+                            <textarea id="custom-desc" name="Descripción Personalizado" rows="3" placeholder="Cuéntanos tu idea..."></textarea>
+                        </div>
+                        <div class="dimensions-grid">
+                            <div class="input-group">
+                                <label for="custom-h">Altura (cm)</label>
+                                <input type="number" id="custom-h" name="Altura Personalizada (cm)" placeholder="Ej: 15">
+                            </div>
+                            <div class="input-group">
+                                <label for="custom-w">Ancho (cm)</label>
+                                <input type="number" id="custom-w" name="Ancho Personalizado (cm)" placeholder="Ej: 10">
+                            </div>
+                            <div class="input-group">
+                                <label for="custom-l">Largo (cm)</label>
+                                <input type="number" id="custom-l" name="Largo Personalizado (cm)" placeholder="Ej: 12">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-step">
+                    <div class="form-step-title">2. Material</div>
+                    <div class="option-selector">
+                        <div class="option-card" data-value="MDF" onclick="setRadioValue('material', 'MDF', this)">MDF 3 mm</div>
+                        <div class="option-card" data-value="Acrilico" onclick="setRadioValue('material', 'Acrilico', this)">Acrílico 3 mm</div>
+                    </div>
+                    <div style="display:none;">
+                        <input type="radio" id="mat-MDF" name="Material" value="MDF 3 mm" required>
+                        <input type="radio" id="mat-Acrilico" name="Material" value="Acrílico 3 mm">
+                    </div>
+                    <div id="acrylic-colors-wrapper" class="hidden">
+                        <label class="section-tag" style="margin-bottom: 10px;">Selecciona un color para el acrílico:</label>
+                        <div class="color-selector">
+                            <div class="color-circle" style="background-color:#FFFFFF; border:1px solid #CCC;" data-color="Blanco" onclick="selectColor(this, 'Blanco')"></div>
+                            <div class="color-circle" style="background-color:#FF7F27;" data-color="Naranjo" onclick="selectColor(this, 'Naranjo')"></div>
+                            <div class="color-circle" style="background-color:#00A2E8;" data-color="Azul" onclick="selectColor(this, 'Azul')"></div>
+                            <div class="color-circle" style="background-color:#FFAEC9;" data-color="Rosado" onclick="selectColor(this, 'Rosado')"></div>
+                            <div class="color-circle" style="background-color:#ED1C24;" data-color="Rojo" onclick="selectColor(this, 'Rojo')"></div>
+                        </div>
+                        <input type="hidden" id="acrylic-color-input" name="Color Acrílico" value="">
+                    </div>
+                </div>
+                <div class="form-step">
+                    <div class="form-step-title">3. Tus datos</div>
+                    <div class="inputs-grid">
+                        <div class="input-group">
+                            <label for="form-name">Nombre</label>
+                            <input type="text" id="form-name" name="Nombre" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="form-lastname">Apellido</label>
+                            <input type="text" id="form-lastname" name="Apellido" placeholder="Tu apellido" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="form-address">Dirección de entrega</label>
+                            <input type="text" id="form-address" name="Dirección" placeholder="Calle y número" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="form-region">Región / Comuna</label>
+                            <input type="text" id="form-region" name="Región-Comuna" placeholder="Ej: Región Metropolitana, Providencia" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="form-email">Correo electrónico</label>
+                            <input type="email" id="form-email" name="Email" placeholder="tu@email.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="form-phone">Número celular</label>
+                            <input type="tel" id="form-phone" name="Celular" placeholder="+56 9 XXXX XXXX" required>
+                        </div>
+                    </div>
+                    <div class="notice-text">
+                        📦 <span>Entrega por pagar.</span>
+                    </div>
+                </div>
+                <div class="form-step">
+                    <div class="form-step-title">4. ¿Cómo prefieres que te contactemos?</div>
+                    <div class="option-selector">
+                        <div class="option-card" data-value="WhatsApp" onclick="setRadioValue('contact', 'WhatsApp', this)">WhatsApp</div>
+                        <div class="option-card" data-value="Email" onclick="setRadioValue('contact', 'Email', this)">Correo electrónico</div>
+                    </div>
+                    <div style="display:none;">
+                        <input type="radio" id="con-WhatsApp" name="Contacto Preferido" value="WhatsApp" required>
+                        <input type="radio" id="con-Email" name="Contacto Preferido" value="Correo electrónico">
+                    </div>
+                    <div class="notice-text" style="margin-top:20px;">
+                        ✨ <span>Responderemos tu solicitud y presupuesto entre 24 y 36 horas.</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Enviar solicitud</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="about-section" id="sobre-nosotros">
+        <div class="about-text">
+            <span class="section-tag">Sobre la marca</span>
+            <h2 class="section-title">Diseño que se arma a mano</h2>
+            <p>PUZZGO nace de la creencia de que los objetos cotidianos merecen ser bellos. Creamos figuras decorativas de animales que se arman como puzzles 3D: precisas, minimalistas, con carácter propio.</p>
+            <p>Cada pieza es cortada con láser en MDF o acrílico de alta calidad. El resultado es un objeto que decora, que se puede regalar y que existe en el mundo de una manera honesta y artesanal.</p>
+        </div>
+        <div class="about-gallery">
+            <div class="about-img-box">
+                <img src="Gemini_Generated_Image_i49mgmi49mgmi49m.png" alt="Render de precisión de conjunto">
+            </div>
+            <div class="about-img-box">
+                <img src="Gemini_Generated_Image_mppz2kmppz2kmppz.png" alt="Vista premium del diseño">
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color:#F7F5F0;">
+        <span class="section-tag">Proceso</span>
+        <h2 class="section-title">¿Cómo funciona?</h2>
+        <div class="process-grid">
+            <div class="process-step">
+                <span class="step-num">01</span>
+                <h3>Elige o describe</h3>
+                <p>Selecciona uno de nuestros modelos disponibles o cuéntanos la idea de tu diseño personalizado.</p>
+            </div>
+            <div class="process-step">
+                <span class="step-num">02</span>
+                <h3>Recibe tu presupuesto</h3>
+                <p>En 24 a 36 horas te enviamos el presupuesto final con el costo de producción y envío.</p>
+            </div>
+            <div class="process-step">
+                <span class="step-num">03</span>
+                <h3>Producción láser</h3>
+                <p>Cortamos las piezas con precisión láser en el material que elegiste. Plazo estimado: 5 a 7 días hábiles.</p>
+            </div>
+            <div class="process-step">
+                <span class="step-num">04</span>
+                <h3>Envío y armado</h3>
+                <p>Recibes tu puzzle listo para armar. Sin pegamento, sin herramientas. Puramente manos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <span class="section-tag">FAQ</span>
+        <h2 class="section-title" style="text-align:center;">Preguntas frecuentes</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-trigger" onclick="toggleFaq(this)">
+                    <span>¿En qué materiales están disponibles los puzzles?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-content">
+                    <p>Trabajamos principalmente con MDF de 3 mm de alta densidad para acabados naturales y elegantes en madera, y Acrílico de 3 mm en una selecta variedad de colores brillantes y sólidos.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-trigger" onclick="toggleFaq(this)">
+                    <span>¿Cómo funciona el armado?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-content">
+                    <p>Nuestras piezas están diseñadas para encajar perfectamente a presión. No requieres pegamento ni herramientas adicionales. Cada pedido incluye una guía gráfica paso a paso.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-trigger" onclick="toggleFaq(this)">
+                    <span>¿Puedo solicitar un diseño personalizado?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-content">
+                    <p>¡Sí! En la sección de pedidos puedes seleccionar la opción de diseño personalizado, detallando las dimensiones y el concepto del animal u objeto que deseas que desarrollemos para ti.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>PUZZGO</h3>
+                <p>Puzzles 3D decorativos de animales. Hechos con precisión láser, armados con las manos.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="https://wa.me/56961220971" target="_blank">💬 WhatsApp</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Redes Sociales</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Pinterest</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PUZZGO. Todos los derechos reservados.</p>
+            <p>Hecho en Chile 🇨🇱</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56961220971?text=Hola,%20quiero%20consultar%20por%20un%20puzzle%203D%20decorativo." class="whatsapp-floating" target="_blank" title="Contáctanos por WhatsApp">
+        <img src="FloatingWA.png" alt="WhatsApp">
+    </a>
+
+    <script>
+        function toggleHeroVideo(e) { if(e) e.stopPropagation(); const video=document.getElementById('heroVideo'); const btn=document.getElementById('videoBtn'); if(video.paused){ video.play(); btn.innerText='Pausar Video'; } else { video.pause(); btn.innerText='Reproducir Video'; } }
+        function setRadioValue(groupName, value, element){ const siblings=element.parentElement.querySelectorAll('.option-card'); siblings.forEach(el=>el.classList.remove('selected')); element.classList.add('selected'); if(groupName==='model'){ document.getElementById('model-'+value).checked=true; handleModelChange(value); } else if(groupName==='material'){ document.getElementById('mat-'+value).checked=true; handleMaterialChange(value); } else if(groupName==='contact'){ document.getElementById('con-'+value).checked=true; } }
+        function handleModelChange(value){ const custom=document.getElementById('custom-fields'); const desc=document.getElementById('custom-desc'); const h=document.getElementById('custom-h'); const w=document.getElementById('custom-w'); const l=document.getElementById('custom-l'); if(value==='Personalizado'){ custom.style.display='grid'; desc.required=true; h.required=true; w.required=true; l.required=true; } else { custom.style.display='none'; desc.required=false; h.required=false; w.required=false; l.required=false; } }
+        function handleMaterialChange(value){ const colors=document.getElementById('acrylic-colors-wrapper'); const colorInput=document.getElementById('acrylic-color-input'); if(value==='Acrilico'){ colors.style.display='block'; colorInput.required=true; } else { colors.style.display='none'; colorInput.required=false; colorInput.value=''; const circles=colors.querySelectorAll('.color-circle'); circles.forEach(c=>c.classList.remove('selected')); } }
+        function selectColor(el, name){ const circles=el.parentElement.querySelectorAll('.color-circle'); circles.forEach(c=>c.classList.remove('selected')); el.classList.add('selected'); document.getElementById('acrylic-color-input').value=name; }
+        function selectProductToOrder(model){ const card=document.querySelector(`.option-card[data-value="${model}"]`); if(card){ card.click(); document.getElementById('pedido').scrollIntoView({behavior:'smooth'}); } }
+        function toggleFaq(btn){ const item=btn.parentElement; const content=btn.nextElementSibling; if(item.classList.contains('active')){ content.style.maxHeight=null; item.classList.remove('active'); } else { content.style.maxHeight=content.scrollHeight+'px'; item.classList.add('active'); } }
+        document.getElementById('puzzgoForm').addEventListener('submit', function(e){ e.preventDefault(); const modelo=document.querySelector('input[name="Modelo Elegido"]:checked').value; const material=document.querySelector('input[name="Material"]:checked').value; const colorAcryl=document.getElementById('acrylic-color-input').value; const nombre=document.getElementById('form-name').value; const apellido=document.getElementById('form-lastname').value; const direccion=document.getElementById('form-address').value; const comuna=document.getElementById('form-region').value; const email=document.getElementById('form-email').value; const celular=document.getElementById('form-phone').value; const contacto=document.querySelector('input[name="Contacto Preferido"]:checked').value; let detalle=''; if(modelo==='Personalizado'){ const desc=document.getElementById('custom-desc').value; const h=document.getElementById('custom-h').value; const w=document.getElementById('custom-w').value; const l=document.getElementById('custom-l').value; detalle=`\n- Detalle: ${desc}\n- Medidas: ${h}x${w}x${l} cm`; }
+            let materialTexto=material; if(material==='Acrílico 3 mm' && colorAcryl) materialTexto+=` (Color: ${colorAcryl})`;
+            const textWhatsApp=`Hola PUZZGO, quiero solicitar un presupuesto:\n\n*DETALLES DEL PEDIDO*\n- Modelo: ${modelo}${detalle}\n- Material: ${materialTexto}\n\n*DATOS DEL CLIENTE*\n- Nombre: ${nombre} ${apellido}\n- Dirección: ${direccion}, ${comuna}\n- Email: ${email}\n- Celular: ${celular}\n\n*Contacto preferido*: ${contacto}`;
+            const urlWhatsApp=`https://wa.me/56961220971?text=${encodeURIComponent(textWhatsApp)}`;
+            fetch(this.action,{method:this.method,body:new FormData(this),headers:{'Accept':'application/json'}}).then(()=>{ window.open(urlWhatsApp,'_blank'); }).catch(()=>{ window.open(urlWhatsApp,'_blank'); }); });
+    </script>
+</body>
+</html>
